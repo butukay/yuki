@@ -1,0 +1,130 @@
+# Yuki configuration — copy to yuki.toml (or run `yuki init`).
+
+[agent]
+name = "Yuki"
+# Prompt & soul preset locale ("en", "ru", or any custom folder under locales/)
+locale = "en"
+timezone = "UTC"
+data_dir = "data"
+soul_file = "data/SOUL.md"
+memory_file = "data/MEMORY.md"
+
+[llm]
+# Supported providers: "openai", "anthropic", "openrouter", "ollama", "custom"
+provider = "openrouter"
+model = "anthropic/claude-sonnet-4"
+# base_url = "http://127.0.0.1:11434/v1"
+# api_key_env = "OPENROUTER_API_KEY"
+temperature = 0.7
+max_tokens = 4096
+timeout_seconds = 120
+# reasoning: "none" | "low" | "medium" | "high"
+reasoning = "none"
+# Optional override for autonomous activity turns (inherits `reasoning` if unset)
+# activity_reasoning = "low"
+
+[runtime]
+# How often autonomous activity ticks run when idle
+activity_interval_seconds = 60
+# Wait briefly for a burst of incoming messages before replying
+message_debounce_seconds = 2.5
+# Keep waiting while the user is actively typing
+typing_hold_seconds = 8.0
+# Pause before emitting an idle dialog event
+dialog_idle_minutes = 15
+# Automatically switch to dialog when the primary user messages
+auto_dialog_on_message = true
+# Quiet hours hint in the configured timezone (equal values disable)
+quiet_start_hour = 23
+quiet_end_hour = 8
+# Approximate token budget for active conversation history before compaction
+context_token_budget = 24000
+max_tool_iterations = 8
+# Delay range (seconds) between split multi-sentence messages (\n\n)
+split_delay_min_seconds = 0.6
+split_delay_max_seconds = 2.2
+background_timeout_seconds = 180
+
+[connectors.push]
+# Optional HTTP webhook receiver (POST /api/push) for external notifications
+enabled = false
+host = "127.0.0.1"
+port = 8766
+
+[connectors.telegram_bot]
+# Set both IDs before enabling the bot. Otherwise the first sender can claim it.
+enabled = false
+# allowed_user_ids = [123456789]
+# primary_user_id = 123456789
+# Show Telegram URL previews for outgoing text messages (set true to enable)
+link_preview = false
+
+[connectors.telegram_user]
+# Requires the telegram extra and an explicit Telegram user ID.
+enabled = false
+# allowed_user_ids = [123456789]
+# primary_user_id = 123456789
+session_file = "data/telegram.session"
+# Show Telegram URL previews for outgoing text messages (set true to enable)
+link_preview = false
+
+[stt]
+# Optional speech-to-text endpoint for voice notes (OpenAI Whisper compatible)
+enabled = false
+base_url = "https://api.openai.com/v1"
+model = "whisper-1"
+api_key_env = "STT_API_KEY"
+
+[image]
+# Image generation with optional named reference photos from references_dir
+# provider: "openai" (GPT Image / OpenAI-compatible API) or "mcp" (local imagegen MCP server)
+enabled = false
+provider = "openai"
+base_url = "https://api.openai.com/v1"
+model = "gpt-image-2.6-sunburst"
+api_key_env = "OPENAI_API_KEY"
+# For local MCP imagegen (e.g. FLUX.2 Klein via Shoo):
+# provider = "mcp"
+# mcp_url = "http://127.0.0.1:5006/mcp"
+# mcp_api_key_env = "YUKI_MCP_API_KEY"
+references_dir = "data/references"
+size = "1024x1024"
+quality = "medium"
+
+# Add any MCP server (stdio or streamable-http).
+# Servers supporting MCP 2026-07-28 event streams (io.modelcontextprotocol/events)
+# are auto-discovered and exposed via the built-in `mcp_watch` tool.
+#
+# [mcp]
+# max_watches = 20
+#
+# Keyless web search and page reading.
+[mcp.servers.exa]
+url = "https://mcp.exa.ai/mcp?tools=web_search_exa,web_fetch_exa"
+background_allowed = true
+
+# [mcp.servers.tavily]
+# url = "https://mcp.tavily.com/mcp/"
+# headers = { "X-Tavily-Access-Mode" = "keyless" }
+# background_allowed = true
+
+# [mcp.servers.vein]
+# url = "http://127.0.0.1:18765/mcp"
+# headers = { Authorization = "Bearer ${VEIN_TOKEN}" }
+# watches = ["reminder.due", "task.assigned"]
+# modes = ["dialog", "activity"]
+#
+# [mcp.servers.filesystem]
+# command = "npx"
+# args = ["-y", "@modelcontextprotocol/server-filesystem", "/tmp"]
+# modes = ["activity"]
+# Optional: load tool schemas on demand via `load_mcp` to save context tokens
+# defer = true
+#
+# Connect to any OAuth 2.1 protected MCP server (`yuki mcp-login <name>`)
+# [mcp.servers.remote_oauth]
+# url = "http://127.0.0.1:3773/mcp"
+# oauth = true
+# modes = ["dialog"]
+# background_allowed = false
+# defer = true

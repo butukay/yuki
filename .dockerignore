@@ -1,0 +1,9 @@
+# Only send the package sources and build metadata to the Docker daemon.
+**
+!Dockerfile
+!LICENSE
+!README.md
+!pyproject.toml
+!yuki/**/*.py
+!locales/**/*.md
+!examples/*.py

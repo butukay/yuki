@@ -1,0 +1,13 @@
+services:
+  yuki:
+    build: .
+    restart: unless-stopped
+    env_file:
+      - .env
+    volumes:
+      - ./yuki.toml:/app/yuki.toml:ro
+      - ./data:/app/data
+      - ./locales:/app/locales:ro
+    # Optional: expose Push Webhook API (POST /api/push)
+    ports:
+      - "127.0.0.1:8766:8766"

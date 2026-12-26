@@ -1,0 +1,1 @@
+Summarize this history segment in 2–4 concise sentences or bullets. Keep new facts, decisions, emotional tone, and open threads grounded in what actually happened, without repeating unchanged details from the previous summary.

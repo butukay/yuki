@@ -1,0 +1,47 @@
+# Python environments and builds
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.wheel-check/
+dist/
+build/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage*
+htmlcov/
+
+# Local configuration and credentials
+.env
+.env.*
+!.env.example
+.envrc
+yuki.toml
+yuki.*.toml
+!yuki.example.toml
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Runtime data and SQLite sidecars
+data/
+logs/
+*.log
+*.db
+*.db-*
+*.sqlite
+*.sqlite-*
+*.sqlite3
+*.sqlite3-*
+*.session
+*.session-*
+/SOUL.md
+/MEMORY.md
+
+# OS and editors
+.DS_Store
+.idea/
+.vscode/

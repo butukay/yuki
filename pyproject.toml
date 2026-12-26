@@ -1,0 +1,74 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "yuki-ai"
+version = "2.0.0"
+description = "Self-hosted AI agent with persistent activities, Telegram messaging, and MCP tools"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+keywords = ["ai-agent", "mcp", "telegram", "self-hosted", "sqlite"]
+requires-python = ">=3.11"
+dependencies = [
+    "aiohttp>=3.9,<4",
+    "aiosqlite>=0.20,<1",
+    "httpx>=0.27,<1",
+    "httpx-sse>=0.4,<1",
+    "mcp>=1.10,<2",
+    "pydantic>=2.7,<3",
+    "python-dotenv>=1.0,<2",
+    "rich>=13.7,<15",
+]
+
+[project.optional-dependencies]
+telegram = [
+    "telethon>=1.36,<2",
+]
+dev = [
+    "pytest>=8.0",
+    "pytest-asyncio>=0.23",
+    "ruff>=0.6",
+]
+
+[project.scripts]
+yuki = "yuki.cli:main"
+
+[tool.hatch.build.targets.sdist]
+include = [
+    "/yuki/**/*.py",
+    "/locales/**/*.md",
+    "/examples/*.py",
+    "/tests/*.py",
+    "/yuki.example.toml",
+    "/.env.example",
+    "/docs/configuration.md",
+    "/docs/status.png",
+    "/AGENTS.md",
+    "/Dockerfile",
+    "/.dockerignore",
+    "/docker-compose.yml",
+    "/CONTRIBUTING.md",
+    "/SECURITY.md",
+    "/uv.lock",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["yuki"]
+
+[tool.hatch.build.targets.wheel.force-include]
+"locales" = "yuki/locales"
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "B"]
+ignore = ["E501"]
